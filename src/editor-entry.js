@@ -7,147 +7,147 @@ import { setDiagnostics } from '@codemirror/lint';
 import { HighlightStyle, syntaxHighlighting } from '@codemirror/language';
 import { tags as t } from '@lezer/highlight';
 
-// ── Custom Neobrutalist + Game Themes ──────────────────────────────────────────
+// ── Frosted Obsidian & Overworld Stone Editor Themes ─────────────────────────────
 
 const darkHighlight = HighlightStyle.define([
-  { tag: t.keyword, color: '#FFE600', fontWeight: 'bold' },
-  { tag: t.definitionKeyword, color: '#FFE600', fontWeight: 'bold' },
+  { tag: t.keyword, color: '#4ADE80', fontWeight: '600' },
+  { tag: t.definitionKeyword, color: '#4ADE80', fontWeight: '600' },
   { tag: t.modifier, color: '#F59E0B' },
   { tag: t.typeName, color: '#38BDF8', fontWeight: '600' },
   { tag: t.standard(t.typeName), color: '#38BDF8' },
-  { tag: t.string, color: '#10B981' },
-  { tag: t.special(t.string), color: '#34D399' },
-  { tag: t.number, color: '#FB923C' },
-  { tag: t.bool, color: '#F43F5E', fontWeight: 'bold' },
-  { tag: t.null, color: '#F43F5E' },
-  { tag: t.comment, color: '#71717A', fontStyle: 'italic' },
+  { tag: t.string, color: '#34D399' },
+  { tag: t.special(t.string), color: '#6EE7B7' },
+  { tag: t.number, color: '#FBBF24' },
+  { tag: t.bool, color: '#FB7185', fontWeight: '600' },
+  { tag: t.null, color: '#FB7185' },
+  { tag: t.comment, color: '#64748B', fontStyle: 'italic' },
   { tag: t.variableName, color: '#E2E8F0' },
-  { tag: t.function(t.variableName), color: '#A78BFA' },
-  { tag: t.definition(t.variableName), color: '#F8FAFC', fontWeight: 'bold' },
-  { tag: t.operator, color: '#38BDF8' },
+  { tag: t.function(t.variableName), color: '#C084FC' },
+  { tag: t.definition(t.variableName), color: '#F8FAFC', fontWeight: '600' },
+  { tag: t.operator, color: '#7DD3FC' },
   { tag: t.punctuation, color: '#94A3B8' }
 ]);
 
 const lightHighlight = HighlightStyle.define([
-  { tag: t.keyword, color: '#9333EA', fontWeight: 'bold' },
-  { tag: t.definitionKeyword, color: '#9333EA', fontWeight: 'bold' },
-  { tag: t.modifier, color: '#D97706' },
-  { tag: t.typeName, color: '#0284C7', fontWeight: '600' },
-  { tag: t.standard(t.typeName), color: '#0284C7' },
-  { tag: t.string, color: '#059669' },
-  { tag: t.special(t.string), color: '#10B981' },
-  { tag: t.number, color: '#EA580C' },
-  { tag: t.bool, color: '#E11D48', fontWeight: 'bold' },
-  { tag: t.null, color: '#E11D48' },
-  { tag: t.comment, color: '#9CA3AF', fontStyle: 'italic' },
-  { tag: t.variableName, color: '#18181B' },
-  { tag: t.function(t.variableName), color: '#6366F1' },
-  { tag: t.definition(t.variableName), color: '#09090B', fontWeight: 'bold' },
+  { tag: t.keyword, color: '#15803D', fontWeight: '600' },
+  { tag: t.definitionKeyword, color: '#15803D', fontWeight: '600' },
+  { tag: t.modifier, color: '#B45309' },
+  { tag: t.typeName, color: '#0369A1', fontWeight: '600' },
+  { tag: t.standard(t.typeName), color: '#0369A1' },
+  { tag: t.string, color: '#047857' },
+  { tag: t.special(t.string), color: '#059669' },
+  { tag: t.number, color: '#C2410C' },
+  { tag: t.bool, color: '#BE123C', fontWeight: '600' },
+  { tag: t.null, color: '#BE123C' },
+  { tag: t.comment, color: '#78716C', fontStyle: 'italic' },
+  { tag: t.variableName, color: '#1C1917' },
+  { tag: t.function(t.variableName), color: '#6D28D9' },
+  { tag: t.definition(t.variableName), color: '#0C0A09', fontWeight: '600' },
   { tag: t.operator, color: '#0284C7' },
-  { tag: t.punctuation, color: '#52525B' }
+  { tag: t.punctuation, color: '#57534E' }
 ]);
 
 const darkEditorTheme = EditorView.theme({
   '&': {
-    backgroundColor: '#121216',
+    backgroundColor: '#0E1216',
     color: '#F1F5F9',
     fontSize: '14px',
-    fontFamily: '"JetBrains Mono", "Fira Code", monospace',
+    fontFamily: '"JetBrains Mono", "SF Mono", monospace',
     height: '100%',
-    borderRadius: '8px'
+    borderRadius: '0'
   },
   '.cm-content': {
-    caretColor: '#FFE600',
-    fontFamily: '"JetBrains Mono", "Fira Code", monospace',
+    caretColor: '#4ADE80',
+    fontFamily: '"JetBrains Mono", "SF Mono", monospace',
     lineHeight: '1.65',
     padding: '12px 0'
   },
   '&.cm-focused .cm-cursor': {
-    borderLeftColor: '#FFE600',
-    borderLeftWidth: '2.5px'
+    borderLeftColor: '#4ADE80',
+    borderLeftWidth: '2px'
   },
   '&.cm-focused .cm-selectionBackground, .cm-selectionBackground, .cm-content ::selection': {
-    backgroundColor: 'rgba(255, 230, 0, 0.25) !important'
+    backgroundColor: 'rgba(34, 197, 94, 0.24) !important'
   },
   '.cm-gutters': {
-    backgroundColor: '#0E0E12',
-    color: '#52525B',
+    backgroundColor: '#0B0E12',
+    color: '#475569',
     border: 'none',
-    borderRight: '1.5px solid #27272A',
+    borderRight: '1px solid rgba(255, 255, 255, 0.08)',
     fontFamily: '"JetBrains Mono", monospace',
     fontSize: '12.5px',
-    paddingRight: '6px'
+    paddingRight: '8px'
   },
   '.cm-activeLineGutter': {
-    backgroundColor: 'rgba(255, 230, 0, 0.12)',
-    color: '#FFE600',
-    fontWeight: 'bold'
+    backgroundColor: 'rgba(34, 197, 94, 0.12)',
+    color: '#4ADE80',
+    fontWeight: '600'
   },
   '.cm-activeLine': {
-    backgroundColor: 'rgba(255, 255, 255, 0.035)'
+    backgroundColor: 'rgba(255, 255, 255, 0.03)'
   },
   '.cm-matchingBracket': {
-    backgroundColor: 'rgba(56, 189, 248, 0.3)',
-    color: '#38BDF8 !important',
-    outline: '1px solid #38BDF8'
+    backgroundColor: 'rgba(56, 189, 248, 0.24)',
+    color: '#7DD3FC !important',
+    outline: '1px solid rgba(56, 189, 248, 0.6)'
   },
   '.cm-nonmatchingBracket': {
-    backgroundColor: 'rgba(239, 68, 68, 0.3)',
-    color: '#EF4444 !important'
+    backgroundColor: 'rgba(239, 68, 68, 0.28)',
+    color: '#FCA5A5 !important'
   },
   '.cm-scroller': {
     overflow: 'auto',
-    fontFamily: '"JetBrains Mono", "Fira Code", monospace'
+    fontFamily: '"JetBrains Mono", "SF Mono", monospace'
   }
 }, { dark: true });
 
 const lightEditorTheme = EditorView.theme({
   '&': {
-    backgroundColor: '#FFFFFF',
-    color: '#18181B',
+    backgroundColor: '#FCFBF8',
+    color: '#1C1917',
     fontSize: '14px',
-    fontFamily: '"JetBrains Mono", "Fira Code", monospace',
+    fontFamily: '"JetBrains Mono", "SF Mono", monospace',
     height: '100%',
-    borderRadius: '8px'
+    borderRadius: '0'
   },
   '.cm-content': {
-    caretColor: '#18181B',
-    fontFamily: '"JetBrains Mono", "Fira Code", monospace',
+    caretColor: '#16A34A',
+    fontFamily: '"JetBrains Mono", "SF Mono", monospace',
     lineHeight: '1.65',
     padding: '12px 0'
   },
   '&.cm-focused .cm-cursor': {
-    borderLeftColor: '#18181B',
-    borderLeftWidth: '2.5px'
+    borderLeftColor: '#16A34A',
+    borderLeftWidth: '2px'
   },
   '&.cm-focused .cm-selectionBackground, .cm-selectionBackground, .cm-content ::selection': {
-    backgroundColor: 'rgba(255, 230, 0, 0.35) !important'
+    backgroundColor: 'rgba(22, 163, 74, 0.18) !important'
   },
   '.cm-gutters': {
-    backgroundColor: '#F8FAFC',
-    color: '#94A3B8',
+    backgroundColor: '#F4F2EC',
+    color: '#78716C',
     border: 'none',
-    borderRight: '1.5px solid #E2E8F0',
+    borderRight: '1px solid rgba(28, 25, 23, 0.08)',
     fontFamily: '"JetBrains Mono", monospace',
     fontSize: '12.5px',
-    paddingRight: '6px'
+    paddingRight: '8px'
   },
   '.cm-activeLineGutter': {
-    backgroundColor: '#FEF08A',
-    color: '#854D0E',
-    fontWeight: 'bold'
+    backgroundColor: 'rgba(22, 163, 74, 0.14)',
+    color: '#15803D',
+    fontWeight: '600'
   },
   '.cm-activeLine': {
-    backgroundColor: 'rgba(244, 244, 245, 0.7)'
+    backgroundColor: 'rgba(28, 25, 23, 0.035)'
   },
   '.cm-matchingBracket': {
-    backgroundColor: '#BAE6FD',
+    backgroundColor: 'rgba(14, 165, 233, 0.18)',
     color: '#0369A1 !important',
-    outline: '1px solid #0284C7'
+    outline: '1px solid rgba(14, 165, 233, 0.5)'
   },
   '.cm-scroller': {
     overflow: 'auto',
-    fontFamily: '"JetBrains Mono", "Fira Code", monospace'
+    fontFamily: '"JetBrains Mono", "SF Mono", monospace'
   }
 }, { dark: false });
 

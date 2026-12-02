@@ -1,0 +1,40 @@
+name: Publish GitHub Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies & verify tests
+        run: |
+          npm ci
+          npm test
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists."
+          else
+            gh release create "$TAG" \
+              --title "JavaQst $TAG — Overworld Spatial UI & 3D Map" \
+              --notes "Ground-up Overworld Spatial UI redesign, bespoke SVG icon system, hardened CSP headers, articulated 3D voxel champion renderer, trail-walking diorama controls, Biome companion creatures, and Southern Sanctuary capstone woods."
+          fi
