@@ -121,13 +121,18 @@ var _toastT = null;
 function toast(msg) {
   var t = ge('jq-toast');
   if (!t) {
-    t = document.createElement('div'); t.id = 'jq-toast';
-    t.style.cssText = 'position:fixed;bottom:5.5rem;right:1.5rem;z-index:99999;background:rgba(14,14,36,.97);border:1px solid rgba(108,99,255,.5);color:#fff;padding:.65rem 1.2rem;border-radius:999px;font-size:.88rem;font-weight:600;box-shadow:0 4px 24px rgba(0,0,0,.5);pointer-events:none;transition:opacity .3s;opacity:0;font-family:Outfit,sans-serif';
+    t = document.createElement('div');
+    t.id = 'jq-toast';
+    t.className = 'jq-toast-pill';
     document.body.appendChild(t);
   }
-  t.textContent = msg; t.style.opacity = '1';
+  t.textContent = msg;
+  t.classList.add('visible');
   clearTimeout(_toastT);
-  _toastT = setTimeout(function(){ t.style.opacity='0'; }, 2800);
+  _toastT = setTimeout(function(){ t.classList.remove('visible'); }, 2800);
+}
+function svgIcon(name, fallback) {
+  return (typeof window.jqSvg === 'function') ? window.jqSvg(name) : (fallback || '');
 }
 function showModal(id){ var e=ge(id); if(e) e.classList.remove('hidden'); }
 function hideModal(id){ var e=ge(id); if(e) e.classList.add('hidden'); }
@@ -1340,7 +1345,7 @@ function switchAvatarTab(tab) {
       var isSel = (currentHat === key);
       card.className = 'minecraft-char-card' + (isSel ? ' selected' : '');
       card.setAttribute('data-hat', key);
-      var thumbHtml = hat.grid ? renderMinecraftSVG(MINECRAFT_SKINS.blockhead.grid, hat.grid) : '<div style="font-size:24px;text-align:center;line-height:48px;">✕</div>';
+      var thumbHtml = hat.grid ? renderMinecraftSVG(MINECRAFT_SKINS.blockhead.grid, hat.grid) : '<div class="avatar-none-slot">' + svgIcon('close') + '</div>';
       card.innerHTML = '<div class="minecraft-char-thumb">' + thumbHtml + '</div>'
         + '<span class="minecraft-char-tag">' + esc(hat.tag) + '</span>'
         + '<div class="minecraft-char-name">' + esc(hat.name) + '</div>';
@@ -1361,7 +1366,7 @@ function switchAvatarTab(tab) {
       var isSel = (currentCape === key);
       card.className = 'minecraft-char-card' + (isSel ? ' selected' : '');
       card.setAttribute('data-cape', key);
-      var capeBox = '<div style="width:48px;height:48px;background:' + (cape.color === 'transparent' ? '#E2E8F0' : cape.color) + ';border:2px solid var(--ink);border-radius:4px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#FFFFFF;">' + (cape.id === 'none' ? 'None' : '✦') + '</div>';
+      var capeBox = '<div class="cape-swatch-box" style="background:' + (cape.color === 'transparent' ? 'var(--bg-secondary, #E2E8F0)' : cape.color) + ';">' + (cape.id === 'none' ? 'None' : svgIcon('spark')) + '</div>';
       card.innerHTML = '<div class="minecraft-char-thumb">' + capeBox + '</div>'
         + '<span class="minecraft-char-tag">' + esc(cape.tag) + '</span>'
         + '<div class="minecraft-char-name">' + esc(cape.name) + '</div>';
@@ -1432,7 +1437,7 @@ function renderContinueCard() {
     var mod=mods[i];
     if (getPlayerState().completedModules.indexOf(mod.id)===-1) {
       var badgeEl = ge('continue-badge');
-      if (badgeEl) badgeEl.style.backgroundColor = mod.color || '#FFE600';
+      if (badgeEl) badgeEl.style.backgroundColor = mod.color || '#16A34A';
       setText('continue-badge-code', (mod.code || mod.id).toUpperCase());
       setText('continue-title', mod.title);
       var done=0;
@@ -1796,7 +1801,7 @@ function renderMap() {
       + '<div class="chapter-title-group">'
       + '<div class="chapter-heading-row">'
       + '<span class="chapter-code-badge">' + (mod.code || mod.id).toUpperCase() + '</span>'
-      + '<h3 class="chapter-title">' + esc(mod.title) + '</h3>' + (mod.biome ? '<span class="biome-badge">◆ ' + esc(mod.biome) + '</span>' : '')
+      + '<h3 class="chapter-title">' + esc(mod.title) + '</h3>' + (mod.biome ? '<span class="biome-badge">' + svgIcon('diamond') + ' ' + esc(mod.biome) + '</span>' : '')
       + '</div>'
       + '<p class="chapter-desc">' + esc(mod.subtitle || '') + (mod.conceptMetaphor ? ' <span style="display:block;margin-top:4px;color:var(--pixel-mint);font-weight:600;"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:3px;vertical-align:-1px"><circle cx="8" cy="6" r="4"/><path d="M6 10h4M7 13h2"/></svg>' + esc(mod.conceptMetaphor) + '</span>' : '') + '</p>'
       + '</div>'
@@ -3204,8 +3209,8 @@ function clearOutput() {
   var o = ge('output-area');
   if (o) {
     o.innerHTML = '<div class="terminal-idle-state" id="terminal-idle-prompt">'
-      + '<span class="terminal-idle-icon">❯</span> '
-      + '<span class="terminal-idle-text">Java Terminal Ready. Click <button class="terminal-run-pill" onclick="runCode()">▶ Run Code</button> (or press <strong>Ctrl+Enter</strong>) to execute!</span>'
+      + '<span class="terminal-idle-icon">' + svgIcon('chevronRight') + '</span> '
+      + '<span class="terminal-idle-text">Java Terminal Ready. Click <button class="terminal-run-pill" onclick="runCode()">' + svgIcon('play') + ' <span>Run Code</span></button> (or press <strong>Ctrl+Enter</strong>) to execute.</span>'
       + '</div>';
   }
 }
@@ -3359,9 +3364,9 @@ function renderInterleavedConsole(rawStdout, rawStderr, isWaiting, exitCode) {
     }
 
     var activeLineHtml = '<div class="terminal-active-line" id="terminal-active-line">'
-      + '<span class="terminal-active-prompt">' + esc(prompt || '❯ ') + '</span>'
-      + '<input type="text" id="terminal-inline-input" class="terminal-inline-input" autofocus autocomplete="off" spellcheck="false" placeholder="Type here and press Enter ↵..." />'
-      + '<button id="terminal-inline-btn" class="terminal-inline-btn" title="Send Input (Enter)">↵ Send</button>'
+      + '<span class="terminal-active-prompt">' + (prompt ? esc(prompt) : svgIcon('chevronRight')) + '</span>'
+      + '<input type="text" id="terminal-inline-input" class="terminal-inline-input" autofocus autocomplete="off" spellcheck="false" placeholder="Type here and press Enter..." />'
+      + '<button id="terminal-inline-btn" class="terminal-inline-btn" title="Send Input (Enter)">' + svgIcon('enterKey') + ' <span>Send</span></button>'
       + '</div>';
 
     outEl.innerHTML = (html ? '<pre class="output-success" style="margin:0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;">' + html + '</pre>' : '')
@@ -3438,7 +3443,7 @@ function submitTerminalInput(overrideVal) {
 
   var activeLine = ge('terminal-active-line');
   if (activeLine) {
-    activeLine.innerHTML = '<span class="terminal-active-prompt">' + esc(_interactiveSession.lastPrompt || '❯ ') + '</span> '
+    activeLine.innerHTML = '<span class="terminal-active-prompt">' + (_interactiveSession.lastPrompt ? esc(_interactiveSession.lastPrompt) : svgIcon('chevronRight')) + '</span> '
       + '<span class="terminal-user-echo">' + esc(val) + '</span> '
       + '<span class="run-spinner" style="margin-left:0.5rem"></span>';
   }
@@ -3653,7 +3658,7 @@ function renderBadges(){
       + '<div class="badge-minecraft-pixel-wrap">' + iconInner + '</div>'
       + '</div>'
       + '<div class="badge-name">' + (unlocked ? esc(badge.name) : 'Locked Item') + '</div>'
-      + '<div class="badge-item-sub">' + (unlocked ? '<span style="color:#FFE600">◆</span> ' + esc(item.name) : 'Mystery Block') + '</div>'
+      + '<div class="badge-item-sub">' + (unlocked ? ('<span class="badge-sub-gem">' + svgIcon('diamond') + '</span> ' + esc(item.name)) : 'Mystery Block') + '</div>'
       + '<div class="badge-desc">' + (unlocked ? esc(badge.description) : 'Complete milestone to unlock medal.') + '</div>';
       
     grid.appendChild(card);
@@ -4531,7 +4536,7 @@ function renderSplitLesson() {
   }
   if (nextBtn) {
     var isLast = _slideIdx === total - 1;
-    nextBtn.textContent = isLast ? 'Finish Lesson' : 'Next Step →';
+    nextBtn.innerHTML = isLast ? '<span>Finish Lesson</span>' : ('<span>Next Step</span> ' + svgIcon('arrowRight'));
     nextBtn.onclick = function() {
       if (isLast) {
         var isDone = (getPlayerState().completedLessons || []).indexOf(_curLesson.id) !== -1 || _stepTestsPassed[_slideIdx];
@@ -4642,7 +4647,7 @@ function onGuidedCheckChange() {
   cbs.forEach(function(cb) { if (cb.checked) checkedCount++; });
   var btn = ge('btn-complete-guided');
   if (btn && cbs.length > 0) {
-    btn.textContent = (checkedCount === cbs.length) ? 'Verify & Complete Milestone ✓' : ('Verify & Complete (' + checkedCount + '/' + cbs.length + ')');
+    btn.innerHTML = (checkedCount === cbs.length) ? ('<span>Verify &amp; Complete Milestone</span> ' + svgIcon('check')) : ('Verify &amp; Complete (' + checkedCount + '/' + cbs.length + ')');
   }
 }
 window.onGuidedCheckChange = onGuidedCheckChange;
@@ -4842,7 +4847,7 @@ function sendLessonTerminalInput() {
   if (bar) bar.style.display = 'none';
 
   if (outEl) {
-    outEl.innerHTML += '<div style="color:#FFE600;font-weight:bold;">❯ ' + esc(val) + '</div>';
+    outEl.innerHTML += '<div class="terminal-echo-line">' + svgIcon('chevronRight') + ' ' + esc(val) + '</div>';
   }
 
   executeJava(code, val + '\n')
@@ -4857,7 +4862,7 @@ window.sendLessonTerminalInput = sendLessonTerminalInput;
 function clearLessonConsole() {
   var outEl = ge('lesson-terminal-out');
   if (outEl) {
-    outEl.innerHTML = '<div class="terminal-idle-state" onclick="runLessonCode()"><span class="terminal-idle-icon">❯</span><span class="terminal-idle-text">Console cleared.</span></div>';
+    outEl.innerHTML = '<div class="terminal-idle-state" onclick="runLessonCode()"><span class="terminal-idle-icon">' + svgIcon('chevronRight') + '</span><span class="terminal-idle-text">Console cleared.</span></div>';
   }
 }
 window.clearLessonConsole = clearLessonConsole;
@@ -5070,7 +5075,7 @@ function showRecapOverlay() {
 
   var contBtn = ge('btn-recap-continue');
   if (contBtn) {
-    contBtn.textContent = isLastStep ? 'Complete Lesson & Next Quest →' : 'Next Step →';
+    contBtn.innerHTML = (isLastStep ? '<span>Complete Lesson &amp; Next Quest</span> ' : '<span>Next Step</span> ') + svgIcon('arrowRight');
     contBtn.focus();
   }
 
@@ -5297,7 +5302,7 @@ document.addEventListener('DOMContentLoaded', function(){
       setEditorCode('coding', starter);
       if (_cmCoding && typeof _cmCoding.focus === 'function') _cmCoding.focus();
       else { var ed=ge('coding-editor'); if(ed) ed.focus(); }
-      toast('Reset to starter code ↺');
+      toast('Reset to starter code.');
     }
   });
   var csb=ge('coding-submit-btn');  if(csb)csb.addEventListener('click',runCodingTests);
@@ -5331,19 +5336,17 @@ document.addEventListener('DOMContentLoaded', function(){
     var proj = (window.PROJECTS || []).find(function(p){ return p.id === _activeCapstoneProj; });
     if(!proj) return;
     if(confirm('Reset editor to clean starter skeleton with TODOs?')) {
-      var ed = ge('code-editor');
-      if (ed) {
-        ed.value = proj.starterCode || '';
-        ed.focus();
-        clearOutput();
-      }
+      initCodeMirrorEditors();
+      setEditorCode('playground', proj.starterCode || '');
+      if (_cmPlayground && typeof _cmPlayground.focus === 'function') _cmPlayground.focus();
+      clearOutput();
       if (STATE && STATE.player && STATE.player.capstoneProjects && STATE.player.capstoneProjects[_activeCapstoneProj]) {
         STATE.player.capstoneProjects[_activeCapstoneProj].code = proj.starterCode || '';
         STATE.player.capstoneProjects[_activeCapstoneProj].lastSavedAt = new Date().toISOString();
         localSave();
       }
       setText('capstone-save-status', 'Reset to starter skeleton');
-      toast('Reset editor to starter skeleton! ↺');
+      toast('Reset editor to starter skeleton.');
     }
   });
   var capSaveBtn=ge('capstone-save-code-btn');
@@ -5424,9 +5427,9 @@ document.addEventListener('DOMContentLoaded', function(){
     var nextBtn = ge('btn-tutorial-next');
     if (nextBtn) {
       if (step === _totalTutorialSteps - 1) {
-        nextBtn.innerHTML = 'Start Learning! &rarr;';
+        nextBtn.innerHTML = '<span>Start Learning</span> ' + svgIcon('arrowRight');
       } else {
-        nextBtn.innerHTML = 'Next Step &rarr;';
+        nextBtn.innerHTML = '<span>Next Step</span> ' + svgIcon('arrowRight');
       }
     }
   };

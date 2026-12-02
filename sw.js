@@ -1,5 +1,5 @@
 // JavaQst Service Worker — Offline Shell & Mobile PWA / TWA Support
-const CACHE_NAME = 'javaqst-cache-v2.4';
+const CACHE_NAME = 'javaqst-cache-v3.4';
 const SHELL_ASSETS = [
   '/',
   '/index.html',
@@ -8,6 +8,7 @@ const SHELL_ASSETS = [
   '/privacy.html',
   '/terms.html',
   '/css/style.css',
+  '/js/icons.js',
   '/js/app.js',
   '/js/curriculum.js',
   '/js/animations.js',

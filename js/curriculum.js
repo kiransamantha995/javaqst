@@ -28010,7 +28010,7 @@ const PROJECTS = [
         "icon": "",
         "title": "Monthly Category Budget Alerts",
         "concepts": "Conditionals & Arithmetic (Modules B2, B3)",
-        "description": "Define a spending limit per category (e.g. $200 for Food). Track running totals and print a prominent warning (️ Alert: 85% of Food budget reached!) when nearing the limit."
+        "description": "Define a spending limit per category (e.g. $200 for Food). Track running totals and print a prominent warning (Alert: 85% of Food budget reached!) when nearing the limit."
       },
       {
         "icon": "",
@@ -28031,7 +28031,7 @@ const PROJECTS = [
         "description": "Create a RecurringExpense subclass that extends Expense with a frequency field (Weekly, Monthly, Yearly) to automatically project total annual recurring costs."
       },
       {
-        "icon": "️",
+        "icon": "",
         "title": "Custom Exception Guardrails",
         "concepts": "Custom Exceptions & Try-Catch (Module B8)",
         "description": "Build an InvalidExpenseException class. Throw and handle it when negative numbers, empty descriptions, or unrecognized categories are entered."
@@ -28329,13 +28329,13 @@ const LEVELS = [
     "level": 5,
     "name": "Engineer",
     "xpRequired": 1400,
-    "icon": "️"
+    "icon": ""
   },
   {
     "level": 6,
     "name": "Architect",
     "xpRequired": 2200,
-    "icon": "️"
+    "icon": ""
   },
   {
     "level": 7,

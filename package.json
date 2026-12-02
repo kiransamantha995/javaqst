@@ -1,6 +1,6 @@
 {
   "name": "javaqst",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "JavaQst — Gamified Java Learning Platform with 24-module roadmap, native Java compiler, Supabase authentication & database, and Gemini Flash-Lite AI tutor.",
   "scripts": {
     "build": "node scripts/build.js",
